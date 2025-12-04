@@ -1,104 +1,183 @@
-.App {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-}
-
-/* Navegación */
-nav {
-  background: #f0f0f0;
-  padding: 10px;
-  margin-bottom: 20px;
-  border-radius: 5px;
-}
-
-nav a {
-  margin-right: 15px;
-  text-decoration: none;
-  color: #333;
-  font-weight: bold;
-}
-
-nav a:hover {
-  color: #007bff;
-}
-
-/* Formularios */
-form {
-  background: #f9f9f9;
-  padding: 20px;
-  border-radius: 5px;
-  margin-bottom: 20px;
-}
-
-form div {
-  margin-bottom: 15px;
-}
-
-label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
-}
-
-input {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid #ddd;
-  border-radius: 3px;
-  font-size: 16px;
-}
-
-button {
-  background: #007bff;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 3px;
-  cursor: pointer;
-  margin-right: 10px;
-}
-
-button:hover {
-  background: #0056b3;
-}
-
-button:disabled {
-  background: #ccc;
-  cursor: not-allowed;
-}
-
-/* Lista de todos */
-ul {
-  list-style: none;
+/* ------------------ RESET ------------------ */
+* {
+  box-sizing: border-box;
+  margin: 0;
   padding: 0;
 }
 
-li {
-  background: #f9f9f9;
-  margin-bottom: 10px;
-  padding: 15px;
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+body {
+  background: #f7f3e9;
+  font-family: "Inter", sans-serif;
+  color: #4a4036;
 }
 
-li input[type="checkbox"] {
-  width: auto;
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------ HEADER ------------------ */
+.app-header {
+  background: #fffdf7;
+  padding: 25px;
+  text-align: center;
+  border-bottom: 1px solid #e7dcc6;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+}
+
+.app-header h1 {
+  font-size: 28px;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* ------------------ NAV ------------------ */
+.app-nav {
+  background: #f4ebdb;
+  border-bottom: 1px solid #e7dcc6;
+}
+
+.app-nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 14px;
+  list-style: none;
+}
+
+.app-nav a {
+  text-decoration: none;
+  color: #4a4036;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+.app-nav a:hover {
+  background: #e8dfcd;
+}
+
+/* ------------------ MAIN ------------------ */
+.app-main {
+  flex: 1;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* ------------------ FOOTER ------------------ */
+.app-footer {
+  background: #f2e4cd;
+  text-align: center;
+  padding: 15px;
+  color: #6b5e4b;
+  border-top: 1px solid #e0d1b8;
+  font-size: 14px;
+}
+
+/* ------------------ LISTAS & CARDS ------------------ */
+ul {
+  list-style: none;
+  margin-top: 25px;
+}
+
+li {
+  background: #fffef9;
+  border: 1px solid #ece2ce;
+  padding: 15px 18px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: 0.15s ease;
+}
+
+li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
 li span {
   flex: 1;
+  margin-left: 12px;
 }
 
-li button {
-  background: #dc3545;
-  padding: 5px 10px;
-  font-size: 12px;
+/* ------------------ FORMULARIOS ------------------ */
+form {
+  background: #fffef9;
+  padding: 25px;
+  border: 1px solid #e8dcc6;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.05);
 }
 
-li button:hover {
-  background: #c82333;
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d9ceb4;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fdfbf6;
+}
+
+input[type="text"]:focus {
+  border-color: #c19a44;
+  outline: none;
+  box-shadow: 0 0 5px rgba(193,154,68,0.4);
+}
+
+/* ------------------ BOTONES ------------------ */
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+button.primary {
+  background: #c19a44;
+  color: white;
+}
+
+button.primary:hover {
+  background: #b1893d;
+}
+
+button.delete {
+  background: #d9534f;
+  color: white;
+}
+
+button.delete:hover {
+  background: #c64543;
+}
+
+/* ------------------ RESPONSIVE ------------------ */
+@media (max-width: 650px) {
+  .app-nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  li span {
+    margin: 10px 0 0 0;
+  }
 }
