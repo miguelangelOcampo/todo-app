@@ -1,70 +1,98 @@
-# Getting Started with Create React App
+# TODO-APP
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación de gestión de tareas (Todos) construida con **React**, gestionando navegación con **react-router-dom**, manejo de estados, formularios controlados y consumo de API mediante **json-server**.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+##  Requisitos
 
-### `npm start`
+* Node.js instalado
+* npm o yarn
+* json-server (si no lo tienes, instalar con `npm install -g json-server`)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+##  Estructura del Proyecto
 
-### `npm test`
+```
+TODO-APP/
+│
+├── node_modules/
+│
+├── public/
+│
+├── src/
+│   ├── components/
+│   │   ├── Home.jsx
+│   │   ├── TodoList.jsx
+│   │   ├── AddTodo.jsx
+│   │   
+│   │
+│   ├── App.css
+│   ├── App.js
+│   ├── index.css
+│   ├── index.js
+│   ├── reportWebVitals.js
+│   └── setupTests.js
+│
+└── db.json
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+##  Cómo ejecutar el proyecto
 
-### `npm run build`
+La aplicación usa **dos terminales**: una para React y otra para la API.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+###  1. Iniciar la API (json-server)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+En la raíz del proyecto asegúrate de tener `db.json`. Luego ejecutar
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+json-server --watch db.json --port 3001
+```
 
-### `npm run eject`
+Esto inicia la API en:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+http://localhost:3001/todos
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+###  2. Iniciar la aplicación React
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+En una segunda terminal:
 
-## Learn More
+```bash
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Esto abre la app en:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+http://localhost:3000/
+```
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+##  Rutas principales
 
-### Analyzing the Bundle Size
+* `/` → Página de Inicio
+* `/todos` → Listado de todos
+* `/add` → Formulario para agregar un nuevo todo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
 
-### Making a Progressive Web App
+##  Historial de commits
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Commits del 4 de diciembre de 2025
 
-### Advanced Configuration
+* `refactor: separación de lógica en componentes y limpieza con css`
+* `feat: formulario para crear nuevos todos con validación básica e implementación con API`
+* `feat: componente Todos.jsx con fetch inicial usando useEffect`
+* `feat: creación de estructura inicial con rutas /, /todos y /registro`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## 📌 Notas finales
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Este proyecto es parte de la actividad **GA1-220501096-03-AA1-EV10 – Navegación, formularios y consumo de datos en React**.
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
