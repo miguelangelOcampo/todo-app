@@ -8,20 +8,36 @@ import './App.css';
 function App() {
   return (
     <Router>
-      <div className="App">
-        {/* Navegación simple */}
-        <nav>
-          <Link to="/">Inicio</Link>
-          <Link to="/todos">Mis Todos</Link>
-          <Link to="/add">Agregar Todo</Link>
+      <div className="app-wrapper">
+
+        {/* ------------------ HEADER ------------------ */}
+        <header className="app-header">
+          <h1>Mis Notas & Todos</h1>
+        </header>
+
+        {/* ------------------ NAVEGACIÓN ------------------ */}
+        <nav className="app-nav">
+          <ul>
+            <li><Link to="/">Inicio</Link></li>
+            <li><Link to="/todos">Mis Todos</Link></li>
+            <li><Link to="/add">Agregar Todo</Link></li>
+          </ul>
         </nav>
 
-        {/* Rutas */}
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/todos" element={<TodoList />} />
-          <Route path="/add" element={<AddTodo />} />
-        </Routes>
+        {/* ------------------ CONTENIDO PRINCIPAL ------------------ */}
+        <main className="app-main">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/todos" element={<TodoList />} />
+            <Route path="/add" element={<AddTodo />} />
+          </Routes>
+        </main>
+
+        {/* ------------------ FOOTER ------------------ */}
+        <footer className="app-footer">
+          <p>© 2025 Notas App · Inspirado en Evernote</p>
+        </footer>
+
       </div>
     </Router>
   );
